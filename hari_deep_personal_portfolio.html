@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hari Deep | B.Tech CSE Student, AI Developer & Content Creator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Arial Black"', 'Impact', 'sans-serif'],
+                    },
+                    colors: {
+                        cobalt: '#0038FF',
+                        cobaltDeep: '#001A99',
+                        limeAccent: '#CCFF00',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .text-extrude {
+            font-family: "Arial Black", Impact, sans-serif;
+            text-shadow:
+                1px 1px 0 #001A99, 2px 2px 0 #001A99, 3px 3px 0 #001A99,
+                4px 4px 0 #001A99, 5px 5px 0 #001A99, 6px 6px 0 #001A99,
+                7px 7px 0 #001A99, 8px 8px 0 #001A99, 9px 9px 0 #001A99,
+                10px 10px 0 #001A99, 11px 11px 0 #001A99, 12px 12px 0 #001A99,
+                13px 13px 0 #001A99, 14px 14px 0 #001A99;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        @keyframes floatSlower {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float-1 { animation: floatSlow 5s ease-in-out infinite; }
+        .animate-float-2 { animation: floatSlower 6s ease-in-out 1s infinite; }
+        .project-card:hover .project-img { transform: scale(1.05); }
+    </style>
+</head>
+<body class="min-h-screen bg-[#0038FF] text-black font-sans selection:bg-[#CCFF00] selection:text-black antialiased overflow-x-hidden">
+
+    <!-- ========================================== -->
+    <!-- TOP ELECTRIC COBALT HERO STAGE             -->
+    <!-- ========================================== -->
+    <div id="home" class="relative w-full overflow-hidden flex flex-col">
+        <!-- Background Grid -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff15_1px,transparent_1px),linear-gradient(to_bottom,#ffffff15_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0"></div>
+
+        <!-- Navbar -->
+        <nav class="relative z-30 flex items-center justify-between px-6 py-6 md:px-10 md:py-8 max-w-[1440px] mx-auto w-full">
+            <!-- Speech-bubble Logo -->
+            <a href="#home" class="flex items-center gap-1 group">
+                <div class="bg-white text-black font-black tracking-tight text-xs md:text-sm px-3.5 py-1.5 rounded-2xl rounded-bl-sm relative shadow-sm">
+                    HARI
+                    <div class="absolute -bottom-1.5 left-0 w-3 h-3 bg-white" style="clip-path: polygon(0 0, 100% 0, 0 100%);"></div>
+                </div>
+                <div class="bg-[#CCFF00] text-black font-black text-xs md:text-sm px-3.5 py-1.5 rounded-full border-[1.5px] border-white shadow-sm group-hover:scale-105 transition-transform">
+                    .DEV
+                </div>
+            </a>
+
+            <!-- Desktop Pill Links -->
+            <div class="hidden md:flex items-center space-x-2">
+                <a href="#about" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">About</a>
+                <a href="#skills" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">Skills</a>
+                <a href="#projects" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">Projects</a>
+                <a href="#achievements" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">Achievements</a>
+                <a href="#contact" class="px-4 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition-colors">Contact</a>
+            </div>
+
+            <!-- Right CTA & Mobile Menu Button -->
+            <div class="flex items-center gap-2">
+                <a href="https://github.com/Harideep-debug" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full border border-white text-white text-xs md:text-sm font-semibold hover:bg-white hover:text-[#0038FF] transition-colors">
+                    GitHub
+                </a>
+                <button id="mobile-menu-btn" aria-label="Open Menu" class="md:hidden p-2 rounded-full border border-white/40 text-white hover:bg-white/10 transition-colors">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden relative z-30 mx-6 mb-4 rounded-3xl bg-white/95 backdrop-blur-md p-4 space-y-1.5 shadow-2xl border border-white">
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-2xl text-sm font-bold text-black hover:bg-[#CCFF00] transition-colors">About</a>
+            <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-2xl text-sm font-bold text-black hover:bg-[#CCFF00] transition-colors">Skills</a>
+            <a href="#projects" class="mobile-link block px-4 py-2.5 rounded-2xl text-sm font-bold text-black hover:bg-[#CCFF00] transition-colors">Projects</a>
+            <a href="#achievements" class="mobile-link block px-4 py-2.5 rounded-2xl text-sm font-bold text-black hover:bg-[#CCFF00] transition-colors">Achievements</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-2xl text-sm font-bold text-black hover:bg-[#CCFF00] transition-colors">Contact</a>
+        </div>
+
+        <!-- Hero Main Typography + Floating Glass Cards -->
+        <header class="relative z-10 pt-8 pb-32 md:pt-12 md:pb-48 px-4 flex flex-col items-center justify-center w-full max-w-[1440px] mx-auto">
+            <div class="relative w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center z-10 mt-4 mb-16">
+                <!-- 3D Extruded Headline Stack -->
+                <div class="w-full flex flex-col items-center relative z-10 space-y-2 md:space-y-4">
+                    <div class="w-full flex justify-start pl-[8%] md:pl-[22%] relative z-30">
+                        <h1 class="text-extrude text-[clamp(4rem,11.5vw,155px)] font-black leading-[0.85] tracking-tighter text-[#CCFF00] m-0 p-0 uppercase">
+                            #HARI
+                        </h1>
+                    </div>
+                    <div class="w-full flex justify-center relative z-20">
+                        <h1 class="text-extrude text-[clamp(4.5rem,14vw,205px)] font-black leading-[0.85] tracking-tighter text-white m-0 p-0 uppercase">
+                            DEEP.DEV
+                        </h1>
+                    </div>
+                    <div class="w-full flex justify-start pl-[12%] md:pl-[28%] relative z-10">
+                        <h1 class="text-extrude text-[clamp(4rem,11.5vw,155px)] font-black leading-[0.85] tracking-tighter text-white m-0 p-0 uppercase">
+                            BUILDER
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Subtitle Pill -->
+                <p class="relative z-30 mt-8 max-w-xl px-5 py-2.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-semibold">
+                    Maddu H V N S S Hari Deep • B.Tech CSE, AI Developer &amp; Content Creator
+                </p>
+
+                <!-- Absolute Overlays (Glass Cards, Hand-Drawn Arrows, Spinning Badge) -->
+                <div class="absolute inset-0 w-full h-full pointer-events-none">
+                    <!-- Floating Glass Card 1 (Bottom Left) -->
+                    <div class="animate-float-1 hidden sm:block absolute bottom-[4%] left-[2%] md:left-[14%] z-30 pointer-events-auto">
+                        <div class="w-40 md:w-52 aspect-[3/3.4] bg-white/20 backdrop-blur-md border border-white/40 rounded-[2rem] p-5 flex flex-col items-center justify-center rotate-[-12deg] shadow-2xl hover:rotate-0 transition-transform duration-500">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-[#CCFF00] text-black font-black text-2xl rounded-full flex items-center justify-center mb-3 shadow-inner border-[3px] border-white/60">
+                                HD
+                            </div>
+                            <div class="text-center">
+                                <p class="font-bold text-sm md:text-base text-white">CodeChef 2★</p>
+                                <p class="text-[10px] md:text-xs text-white/85 mt-1">NIAT &amp; B.Tech CSE</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Glass Card 2 (Top Right) -->
+                    <div class="animate-float-2 hidden sm:block absolute top-[10%] right-[2%] md:right-[16%] z-30 pointer-events-auto">
+                        <div class="w-40 md:w-52 aspect-[3/3.4] bg-white/20 backdrop-blur-md border border-white/40 rounded-[2rem] p-5 flex flex-col items-center justify-center rotate-[12deg] shadow-2xl hover:rotate-0 transition-transform duration-500">
+                            <div class="w-16 h-16 md:w-20 md:h-20 bg-[#001A99] text-[#CCFF00] font-black text-lg rounded-full flex items-center justify-center mb-3 shadow-inner border-[3px] border-white/60">
+                                4.5M+
+                            </div>
+                            <div class="text-center">
+                                <p class="font-bold text-sm md:text-base text-white">Content Creator</p>
+                                <p class="text-[10px] md:text-xs text-white/85 mt-1">Reels &amp; Storytelling</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Hand-Drawn Arrow Left -->
+                    <div class="hidden sm:block absolute bottom-[-2%] left-[0%] md:left-[6%] w-24 h-24 md:w-32 md:h-32 z-20">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-[#CCFF00] stroke-current overflow-visible" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10,90 C 10,40 40,20 60,50 C 70,65 80,75 95,70" />
+                            <path d="M80,55 L95,70 L85,85" />
+                        </svg>
+                    </div>
+
+                    <!-- Decorative Hand-Drawn Arrow Right -->
+                    <div class="hidden sm:block absolute top-[2%] right-[0%] md:right-[6%] w-24 h-24 md:w-32 md:h-32 z-20">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-[#CCFF00] stroke-current overflow-visible" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M90,10 C 80,60 60,80 40,60 C 20,40 40,20 60,30 C 80,40 70,70 50,80" />
+                            <path d="M65,75 L50,80 L55,65" />
+                        </svg>
+                    </div>
+
+                    <!-- Spinning Circular Badge -->
+                    <a href="#projects" aria-label="View Projects" class="absolute bottom-[-18%] right-[4%] md:right-[12%] z-40 pointer-events-auto block w-28 h-28 md:w-36 md:h-36 bg-[#CCFF00] rounded-full flex items-center justify-center shadow-xl rotate-12 hover:scale-105 transition-transform cursor-pointer border-[3px] border-black/10">
+                        <div class="absolute inset-1 animate-[spin_10s_linear_infinite]">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <path id="circlePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" fill="none" />
+                                <text class="text-[10.5px] font-black tracking-[0.16em] uppercase" fill="black">
+                                    <textPath href="#circlePath" startOffset="0%">
+                                        VIEW PROJECTS • BUILD WITH AI •
+                                    </textPath>
+                                </text>
+                            </svg>
+                        </div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-10 h-10 text-black stroke-current overflow-visible" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20,80 Q 40,50 30,30 T 80,20" />
+                                <path d="M60,10 L80,20 L70,40" />
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- ROUNDED WHITE SHEET (PORTFOLIO BODY)       -->
+    <!-- ========================================== -->
+    <main class="bg-white text-black rounded-t-[2.5rem] md:rounded-t-[3.5rem] relative z-20 shadow-[0_-20px_50px_rgba(0,0,0,0.2)] w-full">
+
+        <!-- 1. THREE-CARD FEATURE STRIP (MATCHING HERO DESIGN) -->
+        <section class="px-6 pt-12 pb-8 md:px-10 md:pt-16 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <!-- Feature Card 1 -->
+                <div class="bg-[#F8F9FA] rounded-[2rem] p-8 flex flex-col items-center text-center relative min-h-[16rem] border border-gray-200/80">
+                    <h2 class="text-xl md:text-2xl uppercase leading-tight mb-2 font-black">
+                        BUILD AI<br />PROTOTYPES
+                    </h2>
+                    <p class="text-[11px] md:text-xs text-black/60 font-bold mb-auto">
+                        RAG workflows &amp; multi-agent apps
+                    </p>
+                    <div class="relative w-full flex justify-center mt-6">
+                        <div class="flex items-center bg-[#0038FF] rounded-2xl p-2 pr-16 text-white shadow-lg relative z-10">
+                            <div class="w-8 h-8 bg-[#CCFF00] text-black font-black text-xs rounded-full mr-3 flex items-center justify-center flex-shrink-0">
+                                AI
+                            </div>
+                            <div class="text-left">
+                                <p class="text-[10px] font-bold leading-none">Detective</p>
+                                <p class="text-[9px] text-white/75 leading-none mt-1">Antigravity</p>
+                            </div>
+                        </div>
+                        <div class="absolute right-2 top-1/2 -translate-y-1/2 bg-[#CCFF00] text-black font-black text-[10px] px-3 py-2 rounded-xl z-20 shadow-md">
+                            MULTI-AGENT
+                        </div>
+                    </div>
+                    <div class="hidden md:block absolute -right-12 bottom-8 w-16 h-16 z-30 pointer-events-none">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-black stroke-current overflow-visible" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20,80 Q 40,20 80,40" />
+                            <path d="M60,20 L80,40 L50,60" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Feature Card 2 -->
+                <div class="bg-[#F8F9FA] rounded-[2rem] p-8 flex flex-col items-center text-center relative min-h-[16rem] border border-gray-200/80">
+                    <h2 class="text-xl md:text-2xl uppercase leading-tight mb-2 font-black">
+                        VOICE-FIRST<br />SOLUTIONS
+                    </h2>
+                    <p class="text-[11px] md:text-xs text-black/60 font-bold mb-auto">
+                        NIAT × Murf AI Hackathon
+                    </p>
+                    <div class="relative w-full flex justify-center mt-6">
+                        <div class="flex items-center bg-[#0038FF] rounded-full p-1.5 text-white shadow-lg">
+                            <div class="bg-white/20 text-white font-bold text-sm px-4 py-2 rounded-full mr-2">
+                                FinVoice
+                            </div>
+                            <div class="font-bold text-xs px-4">FastAPI</div>
+                        </div>
+                        <div class="absolute -bottom-5 right-1/3 bg-[#CCFF00] rounded-full p-2.5 shadow-lg rotate-12 z-20">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4 text-black stroke-current" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7M17 7H7M17 7V17" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="hidden md:block absolute -right-12 bottom-8 w-16 h-16 z-30 pointer-events-none">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-black stroke-current overflow-visible" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20,80 Q 40,20 80,40" />
+                            <path d="M60,20 L80,40 L50,60" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Feature Card 3 -->
+                <div class="bg-[#F8F9FA] rounded-[2rem] p-8 flex flex-col items-center text-center relative min-h-[16rem] border border-gray-200/80">
+                    <h2 class="text-xl md:text-2xl uppercase leading-tight mb-2 font-black">
+                        VIRAL CAMPUS<br />MEDIA
+                    </h2>
+                    <p class="text-[11px] md:text-xs text-black/60 font-bold mb-auto">
+                        Spark &amp; Grit Contest Winner
+                    </p>
+                    <div class="flex flex-col items-center bg-[#CCFF00] rounded-[2rem] px-6 py-4 text-black shadow-lg mt-6 relative w-full max-w-[210px]">
+                        <p class="text-[9px] font-bold uppercase tracking-wider mb-1">TOTAL REELS VIEWS</p>
+                        <p class="text-xl font-black">4,500,000+</p>
+                        <div class="absolute -bottom-2 left-8 w-5 h-5 bg-[#CCFF00] rotate-45"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT & EDUCATION SECTION -->
+        <section id="about" class="px-6 py-16 md:px-10 max-w-6xl mx-auto border-t border-gray-100">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-7">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#CCFF00] text-black text-xs font-black uppercase tracking-wider mb-4">
+                        About Me
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-6">
+                        Engineering AI solutions &amp; telling stories that resonate.
+                    </h2>
+                    <div class="space-y-4 text-gray-700 leading-relaxed font-medium">
+                        <p>
+                            I'm <span class="font-bold text-black">Maddu H V N S S Hari Deep</span>, a Computer Science &amp; Engineering student at
+                            <span class="font-bold text-black">Chaitanya (Deemed to be University)</span> pursuing software engineering, data structures,
+                            and competitive programming through the <span class="font-bold text-black">NxtWave Institute of Advanced Technologies (NIAT)</span> program.
+                        </p>
+                        <p>
+                            Outside of hackathons and algorithmic contests, I create short-form visual content as a Content Creator — blending
+                            technical problem-solving with viral storytelling across 3.4M+ and 80K+ Reels views.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-[#F8F9FA] rounded-[2rem] p-6 border border-gray-200/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#0038FF] text-white text-[11px] font-bold uppercase">Education</span>
+                            <span class="text-xs font-bold text-gray-500">Hyderabad, IN</span>
+                        </div>
+                        <h3 class="font-black text-lg uppercase">B.Tech CSE • Chaitanya University</h3>
+                        <p class="text-sm text-gray-600 font-medium mt-1">Integrated with NIAT Industry-Ready Program</p>
+                    </div>
+
+                    <div class="bg-[#0038FF] text-white rounded-[2rem] p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#CCFF00] text-black text-[11px] font-black uppercase">Focus Areas</span>
+                            <i data-lucide="sparkles" class="w-4 h-4 text-[#CCFF00]"></i>
+                        </div>
+                        <p class="font-bold text-sm leading-relaxed">
+                            Multi-Agent AI • Retrieval-Augmented Generation (RAG) • Voice AI • Full-Stack Web Apps • Creative Media
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION -->
+        <section id="skills" class="px-6 py-16 md:px-10 max-w-6xl mx-auto border-t border-gray-100">
+            <div class="mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#0038FF] text-white text-xs font-black uppercase tracking-wider mb-3">
+                    Tech Stack
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase">Skills &amp; Tools</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-[#F8F9FA] rounded-[2rem] p-7 border border-gray-200/80">
+                    <div class="w-11 h-11 rounded-2xl bg-[#0038FF] text-[#CCFF00] flex items-center justify-center mb-4">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg uppercase mb-3">AI &amp; Backend</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Python</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">RAG &amp; LLMs</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Multi-Agent AI</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">FastAPI</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Murf Voice AI</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#F8F9FA] rounded-[2rem] p-7 border border-gray-200/80">
+                    <div class="w-11 h-11 rounded-2xl bg-[#CCFF00] text-black flex items-center justify-center mb-4">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg uppercase mb-3">Web &amp; DSA</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">JavaScript</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">TypeScript</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Tailwind CSS</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Firebase</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">C++ / DSA</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#F8F9FA] rounded-[2rem] p-7 border border-gray-200/80">
+                    <div class="w-11 h-11 rounded-2xl bg-black text-[#CCFF00] flex items-center justify-center mb-4">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-black text-lg uppercase mb-3">Content &amp; Design</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Instagram Reels</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Video Editing</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">UI Design</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-gray-200 text-xs font-bold">Storytelling</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS SECTION -->
+        <section id="projects" class="px-6 py-16 md:px-10 max-w-6xl mx-auto border-t border-gray-100">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#CCFF00] text-black text-xs font-black uppercase tracking-wider mb-3">
+                        Selected Work
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase">Featured Projects</h2>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap gap-2">
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-[#0038FF] text-white transition-colors" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-[#F8F9FA] text-black hover:bg-[#CCFF00] transition-colors" data-filter="ai-hackathons">AI &amp; Hackathons</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-[#F8F9FA] text-black hover:bg-[#CCFF00] transition-colors" data-filter="web-apps">Web Apps</button>
+                    <button class="filter-btn px-4 py-2 rounded-full text-xs font-bold uppercase bg-[#F8F9FA] text-black hover:bg-[#CCFF00] transition-colors" data-filter="content-media">Content &amp; Media</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- 5. ACHIEVEMENTS & HACKATHONS SECTION -->
+        <section id="achievements" class="px-6 py-16 md:px-10 max-w-6xl mx-auto border-t border-gray-100">
+            <div class="mb-10">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#0038FF] text-white text-xs font-black uppercase tracking-wider mb-3">
+                    Milestones
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase">Achievements &amp; Hackathons</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="p-6 rounded-[2rem] bg-[#F8F9FA] border border-gray-200/80 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#CCFF00] text-black flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black uppercase text-base mb-1">CodeChef 2★ Rating &amp; NIAT GRIT</h3>
+                        <p class="text-sm text-gray-600 font-medium">Achieved 2★ rating on CodeChef; in the NIAT GRIT coding contest, cleared a <strong>Novice Badge</strong> and ranked in the <strong>Top 20</strong> on the qualifier leaderboard.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[2rem] bg-[#F8F9FA] border border-gray-200/80 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#0038FF] text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black uppercase text-base mb-1">Adobe University Hackathon 2026</h3>
+                        <p class="text-sm text-gray-600 font-medium">Cleared early online assessment rounds &amp; competed in strategic case study rounds on Unstop.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[2rem] bg-[#F8F9FA] border border-gray-200/80 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#0038FF] text-[#CCFF00] flex items-center justify-center shrink-0">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black uppercase text-base mb-1">Solution Challenge 2026 - Build with AI</h3>
+                        <p class="text-sm text-gray-600 font-medium">Designed and submitted AI-focused project prototypes for the 2026 Hack2skill challenge.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[2rem] bg-[#F8F9FA] border border-gray-200/80 flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-black text-[#CCFF00] flex items-center justify-center shrink-0">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black uppercase text-base mb-1">NIAT Makers Conclave Contest</h3>
+                        <p class="text-sm text-gray-600 font-medium">Cleared the Topin contest and formed a dedicated solution development team.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[2rem] bg-[#CCFF00] text-black flex items-start gap-4 shadow-md">
+                    <div class="w-11 h-11 rounded-2xl bg-black text-[#CCFF00] flex items-center justify-center shrink-0">
+                        <i data-lucide="trophy" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black uppercase text-base mb-1">1st Place — Prompt War (Hack2skill)</h3>
+                        <p class="text-sm font-semibold">Secured <strong>1st place</strong> in the <strong>Prompt War</strong> competition conducted by <strong>Hack2skill</strong>, winning a <strong>₹20,000</strong> reward.</p>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-[2rem] bg-[#0038FF] text-white flex items-start gap-4 shadow-md">
+                    <div class="w-11 h-11 rounded-2xl bg-[#CCFF00] text-black flex items-center justify-center shrink-0">
+                        <i data-lucide="video" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black uppercase text-base mb-1">Content Creator — Reel Contests</h3>
+                        <p class="text-sm font-medium text-white/95">Won the <strong>GRIT Reel Contest</strong> with <strong>3.4M+ views</strong> and placed <strong>runner-up in the Mother's Day Reel Contest</strong> with <strong>80K views</strong> as a content creator.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="px-6 py-16 md:px-10 max-w-6xl mx-auto border-t border-gray-100">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <div class="lg:col-span-5">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-[#CCFF00] text-black text-xs font-black uppercase tracking-wider mb-3">
+                        Get in Touch
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight uppercase mb-4">Let's build something together.</h2>
+                    <p class="text-gray-600 font-medium mb-8 leading-relaxed">
+                        Interested in collaborating on AI prototypes, hackathons, software engineering projects, or creative media? Reach out via the form or connect on GitHub.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-[1.5rem] bg-[#F8F9FA] border border-gray-200/80">
+                            <div class="w-10 h-10 rounded-xl bg-[#0038FF] text-[#CCFF00] flex items-center justify-center">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold uppercase">Location</p>
+                                <p class="font-bold text-sm">Hyderabad, Telangana, India</p>
+                            </div>
+                        </div>
+
+                        <a href="https://github.com/Harideep-debug" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-[1.5rem] bg-[#F8F9FA] border border-gray-200/80 hover:bg-[#CCFF00] transition-colors group">
+                            <div class="w-10 h-10 rounded-xl bg-black text-white flex items-center justify-center group-hover:scale-105 transition-transform">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-bold uppercase">GitHub</p>
+                                <p class="font-bold text-sm">github.com/Harideep-debug</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contact-form" novalidate class="p-6 sm:p-8 rounded-[2rem] bg-[#F8F9FA] border border-gray-200/80 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-black uppercase tracking-wider mb-1.5">Name</label>
+                                <input type="text" id="name" placeholder="Your Name" class="w-full px-4 py-3 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0038FF] text-sm font-medium">
+                                <p id="error-name" class="text-xs text-rose-600 font-semibold mt-1 hidden">Please enter your name.</p>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-black uppercase tracking-wider mb-1.5">Email</label>
+                                <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0038FF] text-sm font-medium">
+                                <p id="error-email" class="text-xs text-rose-600 font-semibold mt-1 hidden">Please enter a valid email address.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-black uppercase tracking-wider mb-1.5">Message</label>
+                            <textarea id="message" rows="5" placeholder="Tell me about your project or idea..." class="w-full px-4 py-3 rounded-2xl bg-white border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#0038FF] text-sm font-medium resize-none"></textarea>
+                            <p id="error-message" class="text-xs text-rose-600 font-semibold mt-1 hidden">Please enter a message (at least 10 characters).</p>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-full bg-[#0038FF] hover:bg-[#001A99] text-white font-black uppercase tracking-wider text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                            Send Message
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+
+                        <div id="form-success" class="hidden p-4 rounded-2xl bg-[#CCFF00] text-black text-sm font-bold flex items-center gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i>
+                            <span>Thank you! Your message has been sent successfully. I'll get back to you soon.</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FOOTER -->
+        <footer class="border-t border-gray-200 px-6 py-8 md:px-10">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold uppercase tracking-wider text-gray-500">
+                <p>&copy; <span id="current-year"></span> Maddu H V N S S Hari Deep. All rights reserved.</p>
+                <a href="#home" class="px-4 py-2 rounded-full bg-[#0038FF] text-white hover:bg-[#CCFF00] hover:text-black transition-colors">Back to top ↑</a>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- PROJECT DETAIL MODAL                       -->
+    <!-- ========================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-white text-black rounded-[2rem] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col border-4 border-[#CCFF00]">
+            <button id="modal-close" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-[#CCFF00] text-black flex items-center justify-center hover:scale-105 transition-transform shadow-md">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="h-56 sm:h-64 w-full bg-[#0038FF] shrink-0 overflow-hidden">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="modal-category" class="px-3 py-1 rounded-full bg-[#0038FF] text-white text-xs font-bold uppercase tracking-wide"></span>
+                    <span id="modal-date" class="px-3 py-1 rounded-full bg-[#CCFF00] text-black text-xs font-black uppercase"></span>
+                </div>
+                <h3 id="modal-title" class="text-2xl font-black uppercase mb-3"></h3>
+                <p id="modal-desc" class="text-gray-700 text-sm sm:text-base font-medium leading-relaxed mb-6"></p>
+
+                <div class="mb-6">
+                    <h4 class="text-xs font-black uppercase tracking-wider text-gray-500 mb-2">Tech &amp; Tools</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <a id="modal-code" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-2.5 rounded-full bg-[#0038FF] hover:bg-[#001A99] text-white text-sm font-bold flex items-center gap-2 transition-colors">
+                        <i data-lucide="github" class="w-4 h-4"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT LOGIC                           -->
+    <!-- ========================================== -->
+    <script>
+        const projectsData = [
+            {
+                id: 1,
+                title: "The Lost & Found Detective",
+                category: "ai-hackathons",
+                categoryLabel: "AI & Hackathons",
+                date: "Dec 2026",
+                shortDesc: "AI-powered campus lost-and-found platform utilizing image intelligence and multi-agent collaboration built with Antigravity.",
+                fullDesc: "The Lost & Found Detective helps students recover misplaced items quickly on campus. By combining image intelligence with multi-agent collaboration built using Antigravity, the platform analyzes uploaded photos, matches visual attributes against reported lost items, and streamlines verification between finders and owners.",
+                tags: ["Antigravity", "Image Intelligence", "Multi-Agent AI", "Python"],
+                image: "https://placehold.co/800x500/0038FF/CCFF00?text=Lost+%26+Found+Detective",
+                codeUrl: "https://github.com/Harideep-debug"
+            },
+            {
+                id: 2,
+                title: "FinVoice",
+                category: "ai-hackathons",
+                categoryLabel: "AI & Hackathons",
+                date: "Mar 2026",
+                shortDesc: "Voice-first AI financial solution developed for the NIAT × Murf AI Voice Hackathon.",
+                fullDesc: "Built for the NIAT × Murf AI Voice Hackathon (Mar 2026), FinVoice provides an accessible voice-first financial assistant experience. Designed to turn natural spoken queries into actionable financial insights and hosted on GitHub (Harideep-debug/FinVoice).",
+                tags: ["Voice AI", "Murf AI", "FastAPI", "Python"],
+                image: "https://placehold.co/800x500/001A99/ffffff?text=FinVoice+AI",
+                codeUrl: "https://github.com/Harideep-debug/FinVoice"
+            },
+            {
+                id: 3,
+                title: "Personal Finance Management App",
+                category: "web-apps",
+                categoryLabel: "Web Apps",
+                date: "Jun 2026",
+                shortDesc: "Custom finance management web application designed and built as a Father's Day gift.",
+                fullDesc: "A thoughtful, custom-built personal finance web application created as a Father's Day gift in June 2026. Focused on clean usability, clear expense categorization, and practical everyday tracking for personal budgeting.",
+                tags: ["Web App", "Firebase", "JavaScript", "UI Design"],
+                image: "https://placehold.co/800x500/0038FF/ffffff?text=Personal+Finance+App",
+                codeUrl: "https://github.com/Harideep-debug"
+            },
+            {
+                id: 4,
+                title: "Zyro Dynamics HR Policy RAG",
+                category: "ai-hackathons",
+                categoryLabel: "AI & Hackathons",
+                date: "Jun 2026",
+                shortDesc: "Retrieval-Augmented Generation (RAG) chatbot knowledge base in CSV format on Kaggle for employee HR policies.",
+                fullDesc: "Structured a Retrieval-Augmented Generation (RAG) knowledge base in CSV format on Kaggle to power an HR policy assistant. Enables accurate, context-grounded answers for employee policy questions without hallucinations.",
+                tags: ["RAG", "LLMs", "Kaggle", "CSV Knowledge Base"],
+                image: "https://placehold.co/800x500/111827/CCFF00?text=Zyro+Dynamics+RAG",
+                codeUrl: "https://github.com/Harideep-debug"
+            },
+            {
+                id: 6,
+                title: "Campus Media & Reels Portfolio",
+                category: "content-media",
+                categoryLabel: "Content & Media",
+                date: "Sep 2026",
+                shortDesc: "Short-form video creation generating 4.5M+ total views, winning the Spark Challenge and Grit Reel Contest.",
+                fullDesc: "Created high-engagement short-form video content as a Media Club member at Chaitanya (Deemed to be University), accumulating 4.5M+ total views on Instagram Reels. Won both the Spark Challenge and the Grit Reel Contest, and placed runner-up in the Mother's Day Reel Contest.",
+                tags: ["Video Editing", "Instagram Reels", "Graphic Design", "Branding"],
+                image: "https://placehold.co/800x500/001A99/CCFF00?text=4.5M%2B+Reels+Portfolio",
+                codeUrl: "https://github.com/Harideep-debug"
+            }
+        ];
+
+        lucide.createIcons();
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Projects Grid & Filtering
+        const projectsGrid = document.getElementById('projects-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            const filtered = filter === 'all' ? projectsData : projectsData.filter(p => p.category === filter);
+            projectsGrid.innerHTML = filtered.map(project => `
+                <article class="project-card group bg-[#F8F9FA] border border-gray-200/80 rounded-[2rem] overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer" onclick="openModal(${project.id})">
+                    <div class="relative h-48 overflow-hidden bg-[#0038FF]">
+                        <img src="${project.image}" alt="${project.title}" class="project-img w-full h-full object-cover transition-transform duration-500" />
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#CCFF00] text-black text-[10px] font-black uppercase">
+                            ${project.categoryLabel}
+                        </span>
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 text-white text-[10px] font-bold">
+                            ${project.date}
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-lg font-black uppercase mb-2 group-hover:text-[#0038FF] transition-colors">${project.title}</h3>
+                        <p class="text-sm text-gray-600 font-medium mb-4 flex-grow leading-relaxed">${project.shortDesc}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-gray-700 text-[11px] font-bold">${tag}</span>`).join('')}
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-200/80 text-xs font-black uppercase">
+                            <span class="text-[#0038FF] group-hover:underline">View Details →</span>
+                            <a href="${project.codeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="text-black hover:text-[#0038FF] flex items-center gap-1">
+                                <i data-lucide="github" class="w-3.5 h-3.5"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-[#0038FF]', 'text-white');
+                    b.classList.add('bg-[#F8F9FA]', 'text-black');
+                });
+                btn.classList.remove('bg-[#F8F9FA]', 'text-black');
+                btn.classList.add('bg-[#0038FF]', 'text-white');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        renderProjects();
+
+        // Modal Logic
+        const modal = document.getElementById('project-modal');
+        const modalClose = document.getElementById('modal-close');
+
+        function openModal(id) {
+            const p = projectsData.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('modal-img').src = p.image;
+            document.getElementById('modal-category').textContent = p.categoryLabel;
+            document.getElementById('modal-date').textContent = p.date;
+            document.getElementById('modal-title').textContent = p.title;
+            document.getElementById('modal-desc').textContent = p.fullDesc;
+            document.getElementById('modal-code').href = p.codeUrl;
+            document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="px-3 py-1 rounded-full bg-[#F8F9FA] border border-gray-200 text-xs font-bold">${t}</span>`).join('');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal(); });
+
+        // Contact Form Validation
+        const contactForm = document.getElementById('contact-form');
+        const successBanner = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const message = document.getElementById('message');
+            const errName = document.getElementById('error-name');
+            const errEmail = document.getElementById('error-email');
+            const errMessage = document.getElementById('error-message');
+
+            let isValid = true;
+            successBanner.classList.add('hidden');
+
+            if (name.value.trim().length < 2) { errName.classList.remove('hidden'); isValid = false; } else { errName.classList.add('hidden'); }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { errEmail.classList.remove('hidden'); isValid = false; } else { errEmail.classList.add('hidden'); }
+            if (message.value.trim().length < 10) { errMessage.classList.remove('hidden'); isValid = false; } else { errMessage.classList.add('hidden'); }
+
+            if (isValid) {
+                successBanner.classList.remove('hidden');
+                contactForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>
